@@ -1,0 +1,185 @@
+/* ================================================================
+   FraudMail — Gmail-matching "Message sent." toast + screenshot modal
+   ================================================================ */
+
+/* ── Toast notification ─────────────────────────────────────── */
+#fraudmail-toast {
+  position: fixed;
+  bottom: -64px;                        /* starts off-screen */
+  left: 16px;
+  z-index: 2147483647;                  /* max z-index */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  background : #202124;                 /* Google's dark surface */
+  color      : #e8eaed;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size  : 14px;
+  line-height: 1.42857;
+  font-weight: 400;
+
+  min-width    : 288px;
+  max-width    : 480px;
+  padding      : 11px 16px;
+  border-radius: 4px;
+  box-shadow   : 0 2px 6px 2px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.4);
+
+  transition: bottom 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+  user-select: none;
+}
+
+#fraudmail-toast.fm-show {
+  bottom: 20px;                         /* slides up into view */
+}
+
+.fm-msg {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fm-undo {
+  background   : transparent;
+  border       : none;
+  color        : #8ab4f8;               /* Google Material You blue */
+  font-family  : inherit;
+  font-size    : 14px;
+  font-weight  : 500;
+  letter-spacing: 0.0107em;
+  text-transform: uppercase;
+  cursor       : pointer;
+  padding      : 5px 8px;
+  border-radius: 4px;
+  white-space  : nowrap;
+  transition   : background 0.15s;
+}
+.fm-undo:hover  { background: rgba(138,180,248,.12); }
+.fm-undo:active { background: rgba(138,180,248,.22); }
+
+.fm-sep {
+  width     : 1px;
+  height    : 18px;
+  background: rgba(255,255,255,.18);
+  margin    : 0 2px;
+  flex-shrink: 0;
+}
+
+.fm-cam {
+  background   : transparent;
+  border       : none;
+  color        : #9aa0a6;
+  cursor       : pointer;
+  padding      : 5px;
+  border-radius: 50%;
+  display      : flex;
+  align-items  : center;
+  justify-content: center;
+  flex-shrink  : 0;
+  transition   : background 0.15s, color 0.15s;
+}
+.fm-cam:hover    { background: rgba(255,255,255,.10); color: #e8eaed; }
+.fm-cam:active   { background: rgba(255,255,255,.18); }
+.fm-cam:disabled { opacity: 0.4; cursor: default; }
+.fm-cam svg      { display: block; }
+
+/* ── Screenshot modal ───────────────────────────────────────── */
+#fraudmail-modal {
+  position  : fixed;
+  inset     : 0;
+  z-index   : 2147483646;
+  display   : flex;
+  align-items    : center;
+  justify-content: center;
+  opacity   : 0;
+  transition: opacity 0.2s ease;
+  pointer-events: auto;
+}
+#fraudmail-modal.fm-show { opacity: 1; }
+
+.fm-overlay {
+  position  : absolute;
+  inset     : 0;
+  background: rgba(0,0,0,.72);
+  backdrop-filter: blur(3px);
+}
+
+.fm-box {
+  position     : relative;
+  background   : #292a2d;
+  border-radius: 8px;
+  overflow     : hidden;
+  display      : flex;
+  flex-direction: column;
+  max-width    : min(92vw, 900px);
+  max-height   : 90vh;
+  box-shadow   : 0 8px 32px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4);
+  transform    : translateY(6px);
+  transition   : transform 0.2s ease;
+}
+#fraudmail-modal.fm-show .fm-box { transform: translateY(0); }
+
+.fm-mhead {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 11px 16px;
+  background     : #1a1a1d;
+  color          : #e8eaed;
+  font-family    : 'Google Sans', Roboto, Arial, sans-serif;
+  font-size      : 13px;
+  font-weight    : 500;
+  letter-spacing : 0.01em;
+  flex-shrink    : 0;
+}
+
+.fm-mbtns {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+}
+
+.fm-dl {
+  background   : #1a73e8;
+  color        : #fff;
+  border       : none;
+  padding      : 6px 16px;
+  border-radius: 4px;
+  font-family  : 'Google Sans', Roboto, Arial, sans-serif;
+  font-size    : 13px;
+  font-weight  : 500;
+  cursor       : pointer;
+  transition   : background 0.15s;
+  white-space  : nowrap;
+}
+.fm-dl:hover  { background: #1765cc; }
+.fm-dl:active { background: #1256aa; }
+
+.fm-x {
+  background   : transparent;
+  border       : none;
+  color        : #9aa0a6;
+  font-size    : 16px;
+  cursor       : pointer;
+  padding      : 4px 9px;
+  border-radius: 4px;
+  font-family  : inherit;
+  transition   : background 0.15s, color 0.15s;
+  line-height  : 1;
+}
+.fm-x:hover  { background: rgba(255,255,255,.10); color: #e8eaed; }
+
+.fm-mbody {
+  overflow  : auto;
+  padding   : 10px;
+  flex      : 1;
+}
+
+.fm-mbody img {
+  display      : block;
+  max-width    : 100%;
+  border-radius: 4px;
+  box-shadow   : 0 1px 4px rgba(0,0,0,.4);
+}
